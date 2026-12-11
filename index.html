@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio · Miguel Betancur</title>
+<meta name="description" content="Portafolio de proyectos de Miguel Betancur: desarrollo web, Excel + VBA, Power BI y análisis de datos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0c16; --panel:#121628; --panel2:#171c33; --line:#262c4a;
+    --text:#eef1ff; --muted:#9aa3c7; --accent:#7c5cff; --accent2:#24e8ff; --ok:#37f59b; --warn:#ffd166;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(800px 500px at 10% -10%,rgba(124,92,255,.18),transparent 60%),
+               radial-gradient(700px 500px at 100% 0%,rgba(36,232,255,.10),transparent 60%);}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative}
+  header{padding:72px 0 40px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);font-weight:600}
+  h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(36px,6vw,64px);line-height:1.05;margin:14px 0 18px}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{max-width:640px;color:var(--muted);font-size:18px}
+  .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);
+       background:var(--panel);text-decoration:none;font-weight:600;font-size:14px;transition:.15s}
+  .btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:40px 0 8px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .stat b{font-family:"Space Grotesk";font-size:28px;display:block}
+  .stat small{color:var(--muted)}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:40px 0 20px}
+  h2{font-family:"Space Grotesk";font-size:28px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);
+        font:500 14px Inter,sans-serif;cursor:pointer;transition:.15s}
+  .chip:hover{color:var(--text)}
+  .chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;
+        padding:22px;display:flex;flex-direction:column;gap:14px;transition:.2s;position:relative;overflow:hidden}
+  .card:hover{border-color:color-mix(in srgb,var(--c) 70%,transparent);transform:translateY(-3px);
+              box-shadow:0 18px 40px -20px color-mix(in srgb,var(--c) 60%,transparent)}
+  .card::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
+  .icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:24px;
+        background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+  .card h3{font-family:"Space Grotesk";font-size:21px}
+  .card p{color:var(--muted);font-size:15px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:12px;padding:3px 9px;border-radius:6px;background:#1d2340;color:#c9d0f2}
+  .feats{list-style:none;display:grid;gap:6px;font-size:14px;color:#cfd5f5}
+  .feats li::before{content:"▹ ";color:var(--c)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+  .actions .btn{font-size:13px;padding:8px 12px}
+  .hide{display:none}
+  .qr{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--panel);border:1px solid var(--line);
+      border-radius:18px;padding:26px;margin:56px 0}
+  .qr img{width:170px;height:170px;border-radius:12px;background:#fff;padding:8px}
+  .qr p{color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:14px}
+  @media (max-width:600px){.qr{grid-template-columns:1fr;text-align:center}.qr img{margin:0 auto}header{padding-top:48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Portafolio de proyectos</div>
+    <h1>Miguel <span>Betancur</span></h1>
+    <p class="lead">Estudiante de Administración de Sistemas Informáticos en la Universidad Nacional (Manizales).
+      Construyo soluciones prácticas con desarrollo web, Excel + VBA, Power BI y análisis de datos.</p>
+    <div class="links">
+      <a class="btn primary" href="#proyectos">Ver proyectos ↓</a>
+      <a class="btn" href="https://github.com/mibetancurv21?tab=repositories" target="_blank" rel="noopener">⌥ Todos mis repositorios</a>
+      <a class="btn" href="https://github.com/mibetancurv21" target="_blank" rel="noopener">👤 Perfil de GitHub</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>6</b><small>proyectos</small></div>
+      <div class="stat"><b>4</b><small>tecnologías principales</small></div>
+      <div class="stat"><b>5</b><small>repositorios</small></div>
+      <div class="stat"><b>1</b><small>demo web en vivo</small></div>
+    </div>
+  </header>
+
+  <section id="proyectos">
+    <div class="bar">
+      <h2>Proyectos</h2>
+      <div class="filters" role="group" aria-label="Filtrar proyectos">
+        <button class="chip on" data-f="all">Todos</button>
+        <button class="chip" data-f="web">Web</button>
+        <button class="chip" data-f="excel">Excel / VBA</button>
+        <button class="chip" data-f="powerbi">Power BI</button>
+        <button class="chip" data-f="finanzas">Finanzas</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <article class="card" data-cat="web" style="--c:#ff8a3d">
+        <div class="icon">🍔</div>
+        <h3>Fast Food · Menú y carrito</h3>
+        <p>Sitio web de un restaurante de comidas rápidas con menú por categorías y carrito de compras que guarda el pedido mientras navegas.</p>
+        <ul class="feats"><li>Páginas de comida, bebidas y postres</li><li>Carrito con contador y total en JavaScript</li><li>Diseño responsive con Bootstrap 5</li></ul>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span></div>
+        <div class="actions">
+          <a class="btn primary" href="https://mibetancurv21.github.io/fast-food-menu/" target="_blank" rel="noopener">▶ Ver demo en vivo</a>
+          <a class="btn" href="https://github.com/mibetancurv21/fast-food-menu" target="_blank" rel="noopener">Ver repo</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="excel finanzas" style="--c:#37f59b">
+        <div class="icon">📒</div>
+        <h3>Sistema Contable · Fase 1 (Excel)</h3>
+        <p>MVP de un sistema de finanzas personales: formulario para registrar movimientos, base de datos y dashboard con saldos que se calculan solos.</p>
+        <ul class="feats"><li>Formulario con macros VBA</li><li>Ingresos, gastos, préstamos, transferencias y tarjeta de crédito</li><li>Frontend y backend separados en hojas</li></ul>
+        <div class="tags"><span class="tag">Excel</span><span class="tag">VBA</span><span class="tag">Tablas</span></div>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/mibetancurv21/sistema-contable/tree/main/v1-excel" target="_blank" rel="noopener">Ver repo</a>
+          <a class="btn" href="https://github.com/mibetancurv21/sistema-contable/raw/main/v1-excel/Sistema_Contable_V1.xlsm">⬇ Descargar .xlsm</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="powerbi excel finanzas" style="--c:#ffd166">
+        <div class="icon">📊</div>
+        <h3>Sistema Contable · Fase 2 (Power BI)</h3>
+        <p>Evolución del sistema hacia análisis interactivo: modelo de datos relacional, tabla calendario y medidas DAX sobre la base de Excel.</p>
+        <ul class="feats"><li>Medidas DAX y filtros por mes y año</li><li>Análisis por categoría y por cuenta</li><li>Evolución del balance en el tiempo</li></ul>
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Modelado</span><span class="tag">Excel</span></div>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/mibetancurv21/sistema-contable/tree/main/v2-power-bi" target="_blank" rel="noopener">Ver repo</a>
+          <a class="btn" href="https://github.com/mibetancurv21/sistema-contable/raw/main/v2-power-bi/DB_V2.xlsm">⬇ Base de datos</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="excel" style="--c:#24e8ff">
+        <div class="icon">🚗</div>
+        <h3>Dashboard de Vehículos</h3>
+        <p>Análisis de una flota de 150 vehículos: estado, mantenimiento, fallas, marcas, transmisión y rangos de precio.</p>
+        <ul class="feats"><li>Tablas dinámicas y segmentadores</li><li>8 gráficos en un dashboard interactivo</li><li>Hojas de datos, análisis y dashboard</li></ul>
+        <div class="tags"><span class="tag">Excel</span><span class="tag">Tablas dinámicas</span><span class="tag">Dashboards</span></div>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/mibetancurv21/dashboard-vehiculos/raw/main/Dashboard_Vehiculos.xlsx">⬇ Descargar .xlsx</a>
+          <a class="btn" href="https://github.com/mibetancurv21/dashboard-vehiculos" target="_blank" rel="noopener">Ver repo</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="powerbi" style="--c:#ff5c8a">
+        <div class="icon">🗺️</div>
+        <h3>Delitos en Caldas</h3>
+        <p>Reporte en Power BI para explorar datos de delitos en el departamento de Caldas con visualizaciones interactivas.</p>
+        <ul class="feats"><li>Limpieza y modelado de datos</li><li>Visualizaciones con filtros</li><li>Se abre con Power BI Desktop</li></ul>
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">Análisis de datos</span></div>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/mibetancurv21/delitos-caldas/raw/main/Delitos_Caldas.pbix">⬇ Descargar .pbix</a>
+          <a class="btn" href="https://github.com/mibetancurv21/delitos-caldas" target="_blank" rel="noopener">Ver repo</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="excel finanzas" style="--c:#7c5cff">
+        <div class="icon">💼</div>
+        <h3>Evaluación de Proyectos</h3>
+        <p>Modelo en Excel para evaluar un proyecto de inversión: inversión inicial, crédito, aportes de socios, participación y ponderación del costo de capital.</p>
+        <ul class="feats"><li>Estructura de financiación</li><li>Participación y ponderación por socio</li><li>Cálculos financieros con fórmulas</li></ul>
+        <div class="tags"><span class="tag">Excel</span><span class="tag">Finanzas</span></div>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/mibetancurv21/evaluacion-proyectos/raw/main/Evaluacion_de_Proyectos.xlsx">⬇ Descargar .xlsx</a>
+          <a class="btn" href="https://github.com/mibetancurv21/evaluacion-proyectos" target="_blank" rel="noopener">Ver repo</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="qr">
+    <img src="assets/qr-portafolio.png" alt="Código QR de este portafolio">
+    <div>
+      <h2>Compártelo con un QR</h2>
+      <p>Escanea el código para abrir este portafolio en el celular, o descárgalo para ponerlo en tu hoja de vida.</p>
+      <div class="links"><a class="btn" href="assets/qr-portafolio.png" download>⬇ Descargar QR</a></div>
+    </div>
+  </section>
+
+  <footer>Hecho por Miguel Betancur · Manizales, Colombia · Los archivos del sistema contable usan datos de ejemplo.</footer>
+</div>
+<script>
+  const chips=document.querySelectorAll('.chip'), cards=document.querySelectorAll('.card');
+  chips.forEach(ch=>ch.addEventListener('click',()=>{
+    chips.forEach(c=>c.classList.remove('on')); ch.classList.add('on');
+    const f=ch.dataset.f;
+    cards.forEach(card=>card.classList.toggle('hide', f!=='all' && !card.dataset.cat.split(' ').includes(f)));
+  }));
+</script>
+</body>
+</html>
